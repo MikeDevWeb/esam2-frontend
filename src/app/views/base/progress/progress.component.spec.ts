@@ -1,5 +1,5 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 
 import { CardModule, GridModule, ProgressModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
@@ -13,8 +13,8 @@ describe('ProgressComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [ProgressModule, CardModule, GridModule, RouterTestingModule, ProgressComponent],
-    providers: [IconSetService]
+    imports: [ProgressModule, CardModule, GridModule, ProgressComponent],
+    providers: [IconSetService, provideRouter([])]
 })
       .compileComponents();
   });

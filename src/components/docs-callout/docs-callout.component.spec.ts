@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DocsCalloutComponent } from './docs-callout.component';
@@ -8,7 +9,8 @@ describe('DocsCalloutComponent', () => {
   let fixture: ComponentFixture<DocsCalloutComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({providers: [provideRouter([])],
+    
     imports: [CalloutModule, DocsCalloutComponent]
 })
     .compileComponents();

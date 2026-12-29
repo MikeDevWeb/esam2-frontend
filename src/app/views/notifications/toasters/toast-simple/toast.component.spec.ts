@@ -1,5 +1,5 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonModule, ProgressModule, ToastModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
@@ -11,13 +11,13 @@ describe('ToastComponent', () => {
   let fixture: ComponentFixture<AppToastComponent>;
   let iconSetService: IconSetService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-    imports: [NoopAnimationsModule, ToastModule, ProgressModule, ButtonModule, AppToastComponent],
-    providers: [IconSetService]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+    imports: [ ToastModule, ProgressModule, ButtonModule, AppToastComponent],
+    providers: [IconSetService, provideRouter([])]
 })
       .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     iconSetService = TestBed.inject(IconSetService);

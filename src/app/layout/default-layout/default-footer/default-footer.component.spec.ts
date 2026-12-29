@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DefaultFooterComponent } from './default-footer.component';
@@ -7,7 +8,8 @@ describe('DefaultFooterComponent', () => {
   let fixture: ComponentFixture<DefaultFooterComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({providers: [provideRouter([])],
+    
     imports: [DefaultFooterComponent]
 })
     .compileComponents();

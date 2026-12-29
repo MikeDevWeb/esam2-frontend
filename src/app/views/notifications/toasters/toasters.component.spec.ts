@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { ButtonModule, CardModule, FormModule, GridModule, ProgressModule, ToastModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
@@ -13,13 +13,13 @@ describe('ToastersComponent', () => {
   let fixture: ComponentFixture<ToastersComponent>;
   let iconSetService: IconSetService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-    imports: [NoopAnimationsModule, GridModule, ToastModule, CardModule, FormModule, ButtonModule, ProgressModule, FormsModule, ReactiveFormsModule, ToastersComponent, AppToastComponent],
-    providers: [IconSetService]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+    imports: [ GridModule, ToastModule, CardModule, FormModule, ButtonModule, ProgressModule, FormsModule, ReactiveFormsModule, ToastersComponent, AppToastComponent],
+    providers: [IconSetService, provideRouter([])]
 })
       .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     iconSetService = TestBed.inject(IconSetService);

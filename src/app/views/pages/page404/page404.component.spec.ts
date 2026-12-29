@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonModule, FormModule, GridModule } from '@coreui/angular';
@@ -14,7 +15,7 @@ describe('Page404Component', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
     imports: [FormModule, GridModule, ButtonModule, IconModule, Page404Component],
-    providers: [IconSetService]
+    providers: [IconSetService, provideRouter([])]
 })
     .compileComponents();
   });

@@ -1,5 +1,5 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 
 import { CardModule, GridModule, NavModule, TabsModule } from '@coreui/angular';
 import { IconModule, IconSetService } from '@coreui/icons-angular';
@@ -13,8 +13,8 @@ describe('TabsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [TabsModule, GridModule, CardModule, IconModule, RouterTestingModule, NavModule, TabsComponent],
-    providers: [IconSetService]
+    imports: [TabsModule, GridModule, CardModule, IconModule, NavModule, TabsComponent],
+    providers: [IconSetService, provideRouter([])]
 })
       .compileComponents();
   });

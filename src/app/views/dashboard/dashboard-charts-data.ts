@@ -6,9 +6,10 @@ import {
   ChartType,
   PluginOptionsByType,
   ScaleOptions,
+  TooltipItem,
   TooltipLabelStyle
 } from 'chart.js';
-import { DeepPartial } from 'chart.js/dist/types/utils';
+import { DeepPartial } from './utils';
 import { getStyle, hexToRgba } from '@coreui/utils';
 
 export interface IChartProps {
@@ -134,7 +135,7 @@ export class DashboardChartsData {
       },
       tooltip: {
         callbacks: {
-          labelColor: (context) => ({ backgroundColor: context.dataset.borderColor } as TooltipLabelStyle)
+          labelColor: (context: TooltipItem<any>) => ({ backgroundColor: context.dataset.borderColor } as TooltipLabelStyle)
         }
       }
     };

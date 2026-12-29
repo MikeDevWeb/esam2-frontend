@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DocsLinkComponent } from './docs-link.component';
@@ -7,7 +8,8 @@ describe('DocsLinkComponent', () => {
   let fixture: ComponentFixture<DocsLinkComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({providers: [provideRouter([])],
+    
     imports: [DocsLinkComponent]
 })
     .compileComponents();

@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardModule, GridModule } from '@coreui/angular';
 import { ChartjsModule } from '@coreui/angular-chartjs';
@@ -11,12 +12,12 @@ describe('ChartsComponent', () => {
   let fixture: ComponentFixture<ChartsComponent>;
   let iconSetService: IconSetService;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [GridModule, CardModule, ChartjsModule, ChartsComponent],
-    providers: [IconSetService]
+    providers: [IconSetService, provideRouter([])]
 }).compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     iconSetService = TestBed.inject(IconSetService);

@@ -1,10 +1,11 @@
-import { Component, NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgScrollbar } from 'ngx-scrollbar';
+import { NgScrollHoverVisibility } from 'ngx-scrollbar/addons';
 
 import { IconDirective } from '@coreui/icons-angular';
 import {
+  ButtonCloseDirective,
   ContainerComponent,
   ShadowOnScrollDirective,
   SidebarBrandComponent,
@@ -19,43 +20,30 @@ import {
 import { DefaultFooterComponent, DefaultHeaderComponent } from './';
 import { navItems } from './_nav';
 
-function isOverflown(element: HTMLElement) {
-  return (
-    element.scrollHeight > element.clientHeight ||
-    element.scrollWidth > element.clientWidth
-  );
-}
-
 @Component({
   selector: 'app-dashboard',
   templateUrl: './default-layout.component.html',
   styleUrls: ['./default-layout.component.scss'],
-  standalone: true,
   imports: [
-    CommonModule,
     SidebarComponent,
     SidebarHeaderComponent,
     SidebarBrandComponent,
-    RouterLink,
-    IconDirective,
-    NgScrollbar,
     SidebarNavComponent,
     SidebarFooterComponent,
     SidebarToggleDirective,
     SidebarTogglerDirective,
-    DefaultHeaderComponent,
-    ShadowOnScrollDirective,
+    ButtonCloseDirective,
     ContainerComponent,
+    DefaultFooterComponent,
+    DefaultHeaderComponent,
+    IconDirective,
+    NgScrollbar,
+    NgScrollHoverVisibility,
     RouterOutlet,
-    DefaultFooterComponent
+    RouterLink,
+    ShadowOnScrollDirective
   ]
 })
 export class DefaultLayoutComponent {
-  public navItems = navItems;
-
-  onScrollbarUpdate($event: any) {
-    // if ($event.verticalUsed) {
-    // console.log('verticalUsed', $event.verticalUsed);
-    // }
-  }
+  public navItems = [...navItems];
 }

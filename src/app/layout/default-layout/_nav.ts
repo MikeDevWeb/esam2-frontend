@@ -36,7 +36,7 @@ export const navItems: INavData[] = [
   },
   {
     name: 'Ver Proyectos',
-    url: '/academyc/readprojects',
+    url: '/academyc/viewproject',
     iconComponent: { name: 'cil-spreadsheet' }
   },
   {

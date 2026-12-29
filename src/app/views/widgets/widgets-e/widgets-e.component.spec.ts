@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { GridModule, WidgetModule } from '@coreui/angular';
@@ -14,7 +15,7 @@ describe('WidgetsEComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
     imports: [WidgetModule, GridModule, ChartjsModule, WidgetsEComponent],
-    providers: [IconSetService]
+    providers: [IconSetService, provideRouter([])]
 })
     .compileComponents();
   });

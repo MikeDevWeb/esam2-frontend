@@ -1,6 +1,5 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardModule, CarouselModule, GridModule } from '@coreui/angular';
 import { IconModule } from '@coreui/icons-angular';
@@ -13,13 +12,13 @@ describe('CarouselsComponent', () => {
   let fixture: ComponentFixture<CarouselsComponent>;
   let iconSetService: IconSetService
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-    imports: [CarouselModule, NoopAnimationsModule, CardModule, GridModule, IconModule, RouterTestingModule, CarouselsComponent],
-    providers: [IconSetService]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+    imports: [CarouselModule, CardModule, GridModule, IconModule, CarouselsComponent],
+    providers: [IconSetService, provideRouter([])]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     iconSetService = TestBed.inject(IconSetService);

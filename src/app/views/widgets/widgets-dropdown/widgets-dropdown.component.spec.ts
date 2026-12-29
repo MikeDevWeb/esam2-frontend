@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonModule, DropdownModule, GridModule, WidgetModule } from '@coreui/angular';
@@ -6,7 +7,6 @@ import { ChartjsModule } from '@coreui/angular-chartjs';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from '../../../icons/icon-subset';
 import { WidgetsDropdownComponent } from './widgets-dropdown.component';
-import { RouterTestingModule } from '@angular/router/testing';
 
 describe('WidgetsDropdownComponent', () => {
   let component: WidgetsDropdownComponent;
@@ -15,8 +15,8 @@ describe('WidgetsDropdownComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [WidgetModule, DropdownModule, IconModule, ButtonModule, ChartjsModule, GridModule, WidgetsDropdownComponent, RouterTestingModule],
-    providers: [IconSetService]
+    imports: [WidgetModule, DropdownModule, IconModule, ButtonModule, ChartjsModule, GridModule, WidgetsDropdownComponent],
+    providers: [IconSetService, provideRouter([])]
 })
     .compileComponents();
   });

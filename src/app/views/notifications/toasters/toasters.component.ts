@@ -93,7 +93,7 @@ export class ToastersComponent implements OnInit {
       const title = `Toast ${formValues.color} ${formValues.position}`;
       const { ...props } = { ...formValues, title };
       const componentRef = item.addToast(AppToastComponent, props, {});
-      componentRef.instance['closeButton'] = props.closeButton;
+      componentRef.setInput('closeButton', props.closeButton);
     });
   }
 }
